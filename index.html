@@ -1366,11 +1366,11 @@ function startSolo(deck){
   startPlayLog(deck,"match","solo",soloG.total,[soloG]);
 }
 function finishSolo(g){
-  const finalT=g.finalT;
+  const finalT=+g.finalT.toFixed(1);
   closePlayLog("completed");
   const prev=best[g.bestKey];
   const isBest = prev===undefined || finalT<prev;
-  if(isBest){ best[g.bestKey]=+finalT.toFixed(1); saveBest(); }
+  if(isBest){ best[g.bestKey]=finalT; saveBest(); }
   $("#winTime").textContent=finalT.toFixed(1);
   $("#winEmoji").textContent = g.miss===0 ? "💎" : (isBest?"🏆":"🎉");
   $("#winTitle").textContent = g.miss===0 ? "完美！零失誤" : "全部配對完成！";
